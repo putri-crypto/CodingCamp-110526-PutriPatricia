@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense & Budget Visualizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Expense & Budget Visualizer</h1>
+            <button id="theme-toggle">🌙 Mode Gelap</button>
+        </header>
+
+        <div class="balance-card">
+            <h3>TOTAL SALDO</h3>
+            <h2 id="total-balance">$0.00</h2>
+        </div>
+
+        <div class="main-grid">
+            <section class="card">
+                <h3>Tambah Transaksi</h3>
+                <form id="transaction-form">
+                    <input type="text" id="item-name" placeholder="Nama Barang (contoh: Cilok)" required>
+                    <input type="number" id="amount" placeholder="Jumlah (contoh: 15.00)" step="0.01" required>
+                    
+                    <div class="category-group">
+                        <select id="category-select">
+                            <option value="Makanan">Makanan</option>
+                            <option value="Transportasi">Transportasi</option>
+                            <option value="Hiburan">Hiburan</option>
+                        </select>
+                        <button type="button" id="add-cat-btn">+</button>
+                    </div>
+                    <button type="submit" class="btn-add">Tambah Transaksi</button>
+                </form>
+            </section>
+
+            <section class="card chart-container">
+                <h3>Pengeluaran per Kategori</h3>
+                <canvas id="expenseChart"></canvas>
+            </section>
+
+            <section class="card list-container">
+                <div class="list-header">
+                    <h3>Riwayat Transaksi</h3>
+                    <select id="sort-select">
+                        <option value="newest">Terbaru</option>
+                        <option value="amount-high">Terbesar</option>
+                        <option value="category">Kategori</option>
+                    </select>
+                </div>
+                <div id="transaction-list">
+                    </div>
+            </section>
+        </div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
